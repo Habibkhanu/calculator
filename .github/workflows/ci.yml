@@ -22,3 +22,16 @@ jobs:
         run: python -m pip install -r requirements-dev.txt
       - name: Run the tests
         run: python -m pytest -v
+      - name: Build Docker image
+        run: docker build -t calculator:ci .
+      - name: Run smoke test
+        run: |
+          mkdir -p smoke-test-output
+          docker run --rm \
+            -v "$PWD/smoke-test:/app/smoke-test:ro" \
+            -v "$PWD/smoke-test-output:/app/results" \
+            calculator:ci \
+            /app/smoke-test/input.csv \
+            /app/results/actual.csv
+      - name: Compare smoke test output
+        run: diff -u smoke-test/expected.csv smoke-test-output/actual.csv
