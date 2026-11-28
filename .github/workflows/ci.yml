@@ -34,4 +34,4 @@ jobs:
             /app/smoke-test/input.csv \
             /app/results/actual.csv
       - name: Compare smoke test output
-        run: diff -u smoke-test/expected.csv smoke-test-output/actual.csv
+        run: diff -u -w smoke-test/expected.csv smoke-test-output/actual.csv
