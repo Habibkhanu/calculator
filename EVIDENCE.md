@@ -136,10 +136,17 @@ evidence/mixed-run.txt
 evidence/normal-results.csv
 evidence/mixed-results.csv
 
-- Container build/run commands and image tag: [README reference or commands]
-- Input/output transfer: [how files enter and leave the container]
-- Mixed-run interpretation: [summary, one error and later successful records]
-- Python version and Docker environment: [what you used]
+- Container build/run commands and image tag: inluded in README.
+- Input/output transfer: The input CSV files are included in the Docker image in the /app/data/ directory. The -v option mounts the local results directory to /app/results inside the container. This allows the generated output CSV files to be saved on the host machine and remain available after the container exits.
+- Mixed-run interpretation: The mixed CSV contained 8 records. Four calculations completed successfully and four produced errors. The errors included division by zero, an unknown operation and invalid numbers. The later valid calculations were still processed successfully after earlier errors, showing that one invalid record did not stop the batch.
+- Python version and Docker environment: 
+Base image: python:3.10-slim
+
+Container environment: Podman 4.9.3 
+
+Image tag: calculator:latest
+
+Commit: 15a5568db8c71a52375755fa688c37365b8c7fe3
 
 ## 5. Container checks in CI during development
 
