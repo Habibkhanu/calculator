@@ -5,4 +5,3 @@ row,status,result,error_code
 4,OK,3.0,
 5,OK,4.0,
 6,ERROR,,INVALID_NUMBER
-
