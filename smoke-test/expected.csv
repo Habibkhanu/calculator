@@ -1,7 +1,7 @@
-row,status,result,error_code
-1,OK,11.0,
-2,OK,24.0,
-3,ERROR,,DIVISION_BY_ZERO
-4,OK,3.0,
-5,OK,4.0,
-6,ERROR,,INVALID_NUMBER
+operation,a,b
+add,2,9,
+multiply,4,6
+divide,30,0
+subtract,10,7
+divide,20,5
+add,hi,12
