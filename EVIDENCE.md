@@ -150,10 +150,10 @@ Commit: 15a5568db8c71a52375755fa688c37365b8c7fe3
 
 ## 5. Container checks in CI during development
 
-- Checked-out source commit and CI run: [hash, URL and saved file in evidence/]
-- Test gate, image build and smoke-test outcomes: [steps and results]
-- Smoke fixture and expected-output check: [paths and what is asserted]
-- Failure handling: [why failed tests stop the build and wrong output fails CI]
+- Checked-out source commit and CI run: The commit hash and successful GitHub Actions URL are saved in evidence/smoke-test-commit.txt with a screenshot labelled CI-smoke-test-pass.png. The commit hash is 5205ff7589cc09f66bccd195b78485d5f72f2185.
+- Test gate, image build and smoke-test outcomes: GitHub Actions successfully ran the Python tests using python -m pytest -v, built the Docker image tagged calculator:ci, and completed the smoke test. All checks passed.
+- Smoke fixture and expected-output check: The input file is smoke-test/input.csv and the expected output is smoke-test/expected.csv. CI runs the batch calculator inside the Docker container and compares the generated output with the expected output using diff -u -w.
+- Failure handling: CI steps run in sequence, so a failed Python test stops the later steps. A failed Docker image build or a failed smoke test also causes the workflow to fail. The output comparison checks that the actual results match the expected results, ignoring whitespace differences.
 
 ## 6. Reproduction notes
 
