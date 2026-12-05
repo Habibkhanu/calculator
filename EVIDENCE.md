@@ -157,9 +157,9 @@ Commit: 15a5568db8c71a52375755fa688c37365b8c7fe3
 
 ## 6. Reproduction notes
 
-- Checkout tested during development: 934f5cf18448903534367285bba6b140a7d3c235
-- Documented setup and commands tried: followed README.md
-- Outcome and any limitations: passed all tests.
+- Checkout tested during development: 
+- Documented setup and commands tried: 
+- Outcome and any limitations: 
 
 The final fresh checkout must test the declared release commit. Record its
 outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
