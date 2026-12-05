@@ -157,9 +157,9 @@ Commit: 15a5568db8c71a52375755fa688c37365b8c7fe3
 
 ## 6. Reproduction notes
 
-- Checkout tested during development: 
-- Documented setup and commands tried: 
-- Outcome and any limitations: 
+- Checkout tested during development: 4d7caec29847c5b69480c83f471f6d1b546e26f6
+- Documented setup and commands tried: Ran the native tests using python3 -m pytest -v, executed the pre-commit hook using ./hooks/pre-commit, built the Docker image, ran the container using the smoke-test input file, and compared the actual output with the expected output using diff -u -w.
+- Outcome and any limitations: All 19 native tests passed. The pre-commit quality gate passed with exit code 0. The Docker image built successfully, and the container processed all 6 records. The actual smoke-test output matched the expected output. Docker commands used Podman.
 
 The final fresh checkout must test the declared release commit. Record its
 outcome in `SUBMISSION.txt` after the documentation is committed, CI passes
