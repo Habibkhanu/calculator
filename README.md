@@ -123,3 +123,7 @@ docker run --rm -v "$PWD/results:/app/results" calculator data/mixed.csv results
 # Evidence
 
 Coursework evidence, including test results, CI runs and batch outputs, is stored in the evidence/ folder. Further details are provided in EVIDENCE.md.
+
+#AI delaraction
+
+Used to explain programming concepts, clarify error messages, understand Git commands and provide guidance on investigating problems. I checked the advice by comparing it with the coursework instructions, reviewing the relevant documentation and running commands or tests to verify the results.
